@@ -1,11 +1,7 @@
 # Mukuru
 SheHacks2025
 
-Perfect starting point, Lerato. Here's a polished and structured `README.md` draft for your **Shentax: Mujuru Loyalty Royalty Hub** project. It reflects your tech stack, features, and hackathon context—ready to impress judges, mentors, and collaborators.
-
 ---
-
-```markdown
 # 👑 Shentax: MuKuru Loyalty Royalty Hub
 
 Welcome to **Shentax**, a gamified loyalty platform built for **SheHacks 2025** in partnership with **Mukuru**. Shentax empowers users to earn, track, and redeem **Kurus** (loyalty points) through everyday financial actions—like sending money, referring friends, and engaging with Mukuru services.
