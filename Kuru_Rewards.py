@@ -92,6 +92,28 @@ def send_money(sender, amount):
         'badge': badge
     }
 
+def spend_money(username, amount, description=""):
+    if username not in users:
+        return {'status': 'error', 'message': 'User not found'}
+    if amount <= 0:
+        return {'status': 'error', 'message': 'Amount must be positive'}
+    if users[username]['balance'] < amount:
+        return {'status': 'error', 'message': 'Insufficient balance'}
+    users[username]['balance'] -= amount
+    new_balance = users[username]['balance']
+    new_points = calculate_points(new_balance)
+    users[username]['kurus_points'] = new_points
+    tier, badge = get_tier_and_badge(new_balance)
+    users[username]['tier'] = tier
+    users[username]['badge'] = badge
+    return {
+        'status': 'success',
+        'new_balance': new_balance,
+        'points': new_points,
+        'tier': tier,
+        'badge': badge
+    }
+
 def refer_friend(user, friend_code):
     """
     Add 10 points if referral code matches.

@@ -1,5 +1,5 @@
 from flask import Flask, request, jsonify
-from Kuru_Rewards import send_money, create_user, check_balance, refer_friend
+from Kuru_Rewards import send_money, create_user, check_balance, refer_friend ,spend_money
 
 app = Flask(__name__)
 
@@ -32,6 +32,15 @@ def balance(username):
     # Fetch user details directly from your users dict
     user_details = get_user_details(username)
     return jsonify(user_details)
+
+@app.route('/spend', methods=['POST'])
+def spend():
+    data = request.json
+    username = data.get('username')
+    amount = data.get('amount')
+    description = data.get('description', '')
+    result = spend_money(username, amount, description)
+    return jsonify(result)
 
 @app.route('/refer', methods=['POST'])
 def refer():
