@@ -1,7 +1,7 @@
 import random
 import string
 
-# In-memory store for users
+# data store for users
 users = {}
 
 def generate_referral_code():
@@ -62,7 +62,7 @@ def calculate_points(balance):
 
 def send_money(sender, amount):
     """
-    Deduct amount, then recalculate points based on new balance.
+    Deduct amount, update points and tier based on new balance.
     """
     if sender not in users:
         return {'status': 'error', 'message': 'User not found'}
@@ -70,25 +70,38 @@ def send_money(sender, amount):
         return {'status': 'error', 'message': 'Amount must be positive'}
     if users[sender]['balance'] < amount:
         return {'status': 'error', 'message': 'Insufficient balance'}
+    
     # Deduct amount
     users[sender]['balance'] -= amount
-    # Recalculate points based on new balance
     new_balance = users[sender]['balance']
+    
+    # Update points based on new balance
     new_points = calculate_points(new_balance)
-    users[sender]['points'] = new_points
+    users[sender]['kurus_points'] = new_points
+
+    # Update tier and badge based on new balance
+    tier, badge = get_tier_and_badge(new_balance)
+    users[sender]['tier'] = tier
+    users[sender]['badge'] = badge
+
     return {
         'status': 'success',
         'new_balance': new_balance,
-        'points': new_points
+        'points': new_points,
+        'tier': tier,
+        'badge': badge
     }
 
 def refer_friend(user, friend_code):
+    """
+    Add 10 points if referral code matches.
+    """
     for username, data in users.items():
         if data['referral_code'] == friend_code:
             users[user]['points'] += 10
             return {
                 'status': 'success',
                 'message': 'Referral successful',
-                'points': users[user]['points']
+                'points': users[user]['kurus_points']
             }
     return {'status': 'error', 'message': 'Referral code not found'}
