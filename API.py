@@ -20,17 +20,17 @@ def query_db(query, args=(), one=False):
 
 
 
-# 🔹 1. GET User + Balance + Kurus + Tier + History
-@app.route('/register', methods=['POST'])
-def register():
-    data = request.json
-    username = data.get('username')
-    if not username:
-        return jsonify({'status': 'error', 'message': 'Username is required'}), 400
-    if username in check_all_users():
-        return jsonify({'status': 'error', 'message': 'Username already exists'}), 400
-    user = create_user(username)
-    return jsonify({'status': 'success', 'user': user})
+# # 🔹 1. Register user
+# @app.route('/register', methods=['POST'])
+# def register():
+#     data = request.json
+#     username = data.get('username')
+#     if not username:
+#         return jsonify({'status': 'error', 'message': 'Username is required'}), 400
+#     if username in check_all_users():
+#         return jsonify({'status': 'error', 'message': 'Username already exists'}), 400
+#     user = create_user(username)
+#     return jsonify({'status': 'success', 'user': user})
 
 # 🔹 1. GET User + Balance + Kurus + Tier + History
 @app.route('/api/user/<username>')
