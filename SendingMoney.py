@@ -12,3 +12,5 @@ def process_send(sender, amount):
         print(f"Total points: {result['points']}")
     else:
         print(f"Error: {result['message']}")
+
+

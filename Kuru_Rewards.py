@@ -11,33 +11,34 @@ def create_user(username):
     """
     Create user with:
     - Starting balance: 100
+    - Assign tier based on balance
     - Points: 0 (unless balance >= 500, then 5 points)
     - Unique referral code
     """
     referral_code = generate_referral_code()
-    # Assign points based on starting balance
+    starting_balance = 100
     points = 0
-    if 100 >= 500:
-        # Not applicable here since 100 < 500
-        pass
-    # But if you want to assign points if starting balance >= 500:
-    # (for initial balance >= 500, assign 5 points)
-    if 100 >= 500:
+    if starting_balance >= 500:
         points = 5
-
-    # Since starting balance is 100, below 500, points = 0
-    # To handle other initial balances (if any), you can check here.
+    tier, badge = get_tier_and_badge(starting_balance)
     users[username] = {
-        'balance': 100,
-        'points': points,
-        'referral_code': referral_code
+        'balance': starting_balance,
+        'kurus_points': points,
+        'referral_code': referral_code,
+        'tier': tier,
+        'badge': badge
     }
-    return {
-        'username': username,
-        'balance': 100,
-        'points': points,
-        'referral_code': referral_code
-    }
+    return users[username]
+
+
+def get_tier_and_badge(balance):
+    """Determine tier and badge based on balance."""
+    if balance >= 1500:
+        return 'Max', 'Gold'
+    elif balance >= 500:
+        return 'Core', 'Silver'
+    else:
+        return 'Lite', 'Bronze'
 
 def check_balance(username):
     if username in users:
