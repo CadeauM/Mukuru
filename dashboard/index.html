@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mukuru Loyalty Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <!-- Header - Styled like Mukuru.com -->
+        <header class="header">
+            <div class="header__logo">
+                <img src="assets/images/mukuru-logo.png" alt="Mukuru Logo">
+            </div>
+            <div class="header__nav">
+                <p class="header__greeting" id="user-greeting"></p>
+                <div class="header__avatar" id="user-avatar"></div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Content -->
+        <main class="dashboard-grid">
+            <section class="card">
+                <h2 class="card__title">Account Balance</h2>
+                <div class="card__body">
+                    <p class="card__value card__value--black" id="balance-amount">R0.00</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 class="card__title">Kurus Balance</h2>
+                <div class="card__body card__body--row">
+                    <img src="assets/images/mukuru-coin.png" alt="Kurus Coin" class="card__icon">
+                    <p class="card__value card__value--orange" id="kurus-amount">0</p>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2 class="card__title">Tier Status</h2>
+                <div class="card__body card__body--row">
+                    <div class="tier-progress" id="tier-progress-circle">
+                        <div class="tier-progress__inner" id="tier-name">...</div>
+                    </div>
+                    <div class="tier-info">
+                        <p class="tier-info__level" id="tier-info-level">
+                            <img src="" alt="Tier Medal" class="tier-info__medal" id="tier-medal-icon">
+                            <span id="tier-info-name">...</span>
+                        </p>
+                        <p class="tier-info__next" id="tier-info-next">...</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card card--large">
+                <h2 class="card__title">Leaderboard</h2>
+                <div class="card__body">
+                    <ul class="list" id="leaderboard-list">
+                    </ul>
+                </div>
+            </section>
+
+            <section class="card card--large">
+                <h2 class="card__title">Recent Activity</h2>
+                <div class="card__body">
+                    <ul class="list" id="activity-list">
+                    </ul>
+                </div>
+            </section>
+            
+            <!--BADGE SHELF SECTION-->
+            <section class="card card--full">
+                <h2 class="card__title">Your Badges</h2>
+                <div class="card__body">
+                    <div class="badges-shelf" id="badges-shelf">
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- KuruTsala Chatbot Icon -->
+     <div class="kurutsala-chatbot" id="kurutsala-chatbot">
+        <img src="assets/icons/chatbot.svg" alt="Chat with KuruTsala">
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="footer-nav">
+        <a href="#" class="footer-nav__link footer-nav__link--active">
+            <img src="assets/icons/nav-dashboard.svg" alt="Dashboard">
+            <span>Dashboard</span>
+        </a>
+        <a href="#" class="footer-nav__link">
+            <img src="assets/icons/nav-earn.svg" alt="Earn Points">
+            <span>Earn</span>
+        </a>
+        <a href="#" class="footer-nav__link">
+            <img src="assets/icons/nav-redeem.svg" alt="Redeem">
+            <span>Redeem</span>
+        </a>
+        <a href="#" class="footer-nav__link">
+            <img src="assets/icons/nav-profile.svg" alt="Profile">
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
