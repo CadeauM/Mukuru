@@ -1,0 +1,1 @@
+API_Key = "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"
