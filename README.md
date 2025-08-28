@@ -178,13 +178,13 @@ npm start
 
 | Name | Role | Contribution |
 |------|------|--------------|
-| **Lerato** | Frontend Lead | React components, UI/UX |
-| **Cadeau** | Backend Lead | Flask API, SQLite, auth |
-| **Shamila** | UX Designer | Gamification, animations, branding |
-| **Mkhutso** | Fullstack | Currency converter, integration |
-| **Odelia** | Fullstack | Rewards marketplace, cart logic |
-| **Thabitha** | Chatbot Lead | KuruTsala logic & integration |
-| **Gloria** | Project Lead | Presentation, coordination, testing |
+| **Lerato** | Fullstack | Rewards marketplace, cart logic,coordination, testing |
+| **Cadeau** | Frontend Lead | React components, UI/UX |
+| **Shamila** | Chatbot Lead | KuruTsala logic & integration |
+| **Mkhutso** |Project Lead | Presentation,| Currency converter, integration | 
+| **Odelia** |  UX Designer | Gamification, animations, branding |
+| **Thabitha** | Frontend Lead | React components, UI/UX |
+| **Gloria** |Backend Lead | Flask API, SQLite, auth |
 
 > 💡 All members contributed to coding, design, and demo.
 
