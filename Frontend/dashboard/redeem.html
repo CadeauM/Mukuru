@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redeem Kurus - Mukuru Loyalty</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="animation-container"></div>
+
+    <div class="page-wrapper">
+        <header class="header">
+            <div class="header__logo">
+                <a href="index.html"><img src="assets/images/mukuru-logo.png" alt="Mukuru Logo"></a>
+            </div>
+            <div class="header__nav">
+                <p class="header__greeting">Hi, Lerato 👋</p>
+                <div class="header__avatar">LE</div>
+            </div>
+        </header>
+
+        <main class="redeem-page">
+            <div class="user-balance-header">
+                <h1 class="page-title">Redeem Your Kurus</h1>
+                <div class="kurus-balance-display">
+                    <img src="assets/images/mukuru-coin.png" alt="Kurus Coin">
+                    <span id="user-kurus-balance">0</span>
+                </div>
+            </div>
+            
+            <div class="rewards-grid" id="rewards-grid">
+        </main>
+    </div>
+
+    <div class="modal-overlay hidden" id="modal-overlay">
+        <div class="modal-content">
+            <h2 class="modal-title">Confirm Redemption</h2>
+            <div id="modal-reward-details"></div>
+            <div class="modal-buttons">
+                <button class="modal-button modal-button--cancel" id="cancel-btn">Cancel</button>
+                <button class="modal-button modal-button--confirm" id="confirm-btn">Redeem Now</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="footer-nav">
+        <a href="index.html" class="footer-nav__link"><span>Dashboard</span></a>
+        <a href="earn.html" class="footer-nav__link"><span>Earn</span></a>
+        <a href="redeem.html" class="footer-nav__link footer-nav__link--active"><span>Redeem</span></a>
+        <a href="#" class="footer-nav__link"><span>Profile</span></a>
+    </nav>
+
+    <script src="js/data.js"></script>
+    <script src="js/redeem.js"></script>
+</body>
+</html>

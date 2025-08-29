@@ -432,3 +432,143 @@ li.current-user {
         opacity: 0;
     }
 }
+
+/* ADD THIS TO THE VERY END of your style.css file */
+
+/* --- 10. REDEEM PAGE STYLES --- */
+.user-balance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background-color: var(--charcoal-border);
+    border-radius: var(--border-radius);
+}
+.kurus-balance-display {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--orange);
+}
+.kurus-balance-display img {
+    width: 32px;
+    height: 32px;
+}
+
+.rewards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.reward-card {
+    background-color: var(--charcoal-border);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: var(--transition);
+    cursor: pointer;
+}
+.reward-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--orange);
+}
+
+.reward-card__icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1rem;
+}
+.reward-card__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Use contain to prevent logos from being cut off */
+}
+
+.reward-card__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+}
+.reward-card__cost {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--orange);
+}
+
+.reward-card--disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    border-color: transparent !important;
+    transform: none !important;
+}
+
+/* Confirmation Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.modal-overlay:not(.hidden) {
+    opacity: 1;
+}
+
+.modal-content {
+    background-color: var(--charcoal-background);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    width: 90%;
+    max-width: 400px;
+    border: 1px solid var(--charcoal-border);
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+.modal-overlay:not(.hidden) .modal-content {
+    transform: scale(1);
+}
+.modal-title {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+#modal-reward-details {
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+.modal-buttons {
+    display: flex;
+    gap: 1rem;
+}
+.modal-button {
+    flex: 1;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.modal-button--cancel {
+    background-color: var(--charcoal-border);
+    color: var(--white);
+}
+.modal-button--confirm {
+    background-color: var(--orange);
+    color: var(--white);
+}
+
+.hidden { display: none; }

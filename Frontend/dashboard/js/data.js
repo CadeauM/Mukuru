@@ -57,3 +57,48 @@ const badgesData = [
       icon: 'badge-globetrotter.png'
     }
 ];
+
+const rewardsData = [
+    { 
+      id: 1, 
+      partner: 'Shoprite', 
+      title: 'R50 Grocery Voucher', 
+      kurusCost: 500, 
+      icon: 'partner-shoprite.png' // Using your new PNG
+    },
+    { 
+      id: 2, 
+      partner: 'Checkers', 
+      title: 'R100 Airtime Bundle', 
+      kurusCost: 1000, 
+      icon: 'partner-checkers.png' // Using your new PNG
+    },
+    { 
+      id: 3, 
+      partner: 'Uber', 
+      title: 'R25 Ride Credit', 
+      kurusCost: 300, 
+      icon: 'partner-uber.png' // Using your new PNG
+    },
+    { 
+      id: 4, 
+      partner: 'Takealot', 
+      title: 'Free Delivery Code', 
+      kurusCost: 750, 
+      icon: 'partner-takealot.png' // Using your new PNG
+    },
+    { 
+      id: 5, 
+      partner: 'Shoprite', 
+      title: 'R200 Grocery Voucher', 
+      kurusCost: 2000, 
+      icon: 'partner-shoprite.png' // Using your new PNG
+    },
+    { 
+      id: 6, 
+      partner: 'Mukuru', 
+      title: '50% Off Next Fee', 
+      kurusCost: 2500, 
+      icon: 'mukuru-logo.png'
+    },
+];
