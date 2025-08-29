@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Mukuru Loyalty</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="animation-container"></div> <!-- For toasts -->
+
+    <div class="page-wrapper">
+        <header class="header">
+            <div class="header__logo">
+                <a href="index.html"><img src="assets/images/mukuru-logo.png" alt="Mukuru Logo"></a>
+            </div>
+        </header>
+
+        <main class="profile-page">
+            <!-- User Details Card -->
+            <div class="card profile-card">
+                <div class="header__avatar profile-avatar" id="profile-avatar">LE</div>
+                <h1 class="profile-name" id="profile-name">Lerato</h1>
+                <p class="profile-phone" id="profile-phone">082 XXX 4567</p>
+            </div>
+
+            <!-- Send Kurus Card -->
+            <div class="card">
+                <h2 class="card__title">Send Kurus to a Loved One</h2>
+                <form class="send-kurus-form" id="send-kurus-form">
+                    <div class="form-group">
+                        <label for="recipient-number">Recipient's Number</label>
+                        <input type="text" id="recipient-number" placeholder="Enter phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="kurus-amount">Amount of Kurus</label>
+                        <input type="number" id="kurus-amount" placeholder="e.g., 100">
+                        <small>Your balance: <span id="user-kurus-balance">0</span> Kurus</small>
+                    </div>
+                    <button type="submit" class="cta-button" id="send-kurus-btn" disabled>Send Kurus</button>
+                </form>
+            </div>
+
+            <!-- Account Actions Card -->
+            <div class="card">
+                <ul class="action-list">
+                    <li class="action-item"><a href="#">Edit Profile</a></li>
+                    <li class="action-item"><a href="#">Notifications</a></li>
+                    <li class="action-item"><a href="#">Help Center</a></li>
+                    <li class="action-item action-item--logout"><a href="#">Log Out</a></li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <!-- Confirmation Modal for Sending Kurus -->
+    <div class="modal-overlay hidden" id="send-kurus-modal">
+        <div class="modal-content">
+            <h2 class="modal-title">Confirm Transfer</h2>
+            <div id="send-kurus-modal-details"></div>
+            <div class="modal-buttons">
+                <button class="modal-button modal-button--cancel" id="cancel-send-btn">Cancel</button>
+                <button class="modal-button modal-button--confirm" id="confirm-send-btn">Confirm & Send</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="footer-nav">
+        <a href="index.html" class="footer-nav__link"><span>Dashboard</span></a>
+        <a href="earn.html" class="footer-nav__link"><span>Earn</span></a>
+        <a href="redeem.html" class="footer-nav__link"><span>Redeem</span></a>
+        <a href="profile.html" class="footer-nav__link footer-nav__link--active"><span>Profile</span></a>
+    </nav>
+
+    <script src="js/data.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

@@ -3,6 +3,7 @@ const userData = {
   balance: 2450.00, 
   kurus: 4100, 
   avatarInitial: "LE",
+  phone: "082 XXX 4567"
 };
 
 const leaderboardData = [
