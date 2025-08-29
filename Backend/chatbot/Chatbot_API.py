@@ -1,1 +1,2 @@
+#This variable contains the API key required for authenticating requests to OpenAI's services.
 API_Key = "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"
