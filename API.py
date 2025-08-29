@@ -1,5 +1,6 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
+from quiz_generator import get_website_information , question_generator
 import sqlite3
 import os
 
@@ -180,7 +181,14 @@ def refer_friend():
 
 # @app.route('/refer', methods=['POST'])
 # def refer():
-#     data = request.json
+#     data = request.json@app.route('/api/mukuru-quiz', methods=['GET'])
+def mukuru_quiz():
+    # Fetch website content
+    text = get_website_information(url="https://www.mukuru.com/")
+    # Generate questions
+    questions = question_generator(text, number_questions=5)
+    return jsonify({'questions': questions})
+
 #     user = data.get('user')
 #     code = data.get('code')
 #     result = refer_friend(user, code)
