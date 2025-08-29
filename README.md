@@ -222,11 +222,3 @@ For Mukuru — *because sending money should feel good.*
 > *"You’ve got this. Send. Earn. Shine. I’m proud of you, Tsala."*
 
 ---
-
-Let me know if you'd like:
-- A **GitHub Pages** version of this README
-- A **presentation slide deck** to match
-- To add **screenshots** or **video demo link**
-- A **contributor emoji key** (💻 = code, 🎨 = design, etc.)
-
-You're ready to win! 🏆🚀🇿🇦
