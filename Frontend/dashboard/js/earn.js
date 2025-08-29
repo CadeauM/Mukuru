@@ -97,10 +97,12 @@ document.addEventListener('DOMContentLoaded', () => {
         setTimeout(() => toast.remove(), 3000);
 
         for (let i = 0; i < 15; i++) {
-            const coin = document.createElement('div');
+            const coin = document.createElement('img');
+            coin.src = 'assets/images/mukuru-coin.png'; 
             coin.className = 'coin';
+            coin.style.top = '-50px';
             coin.style.left = `${Math.random() * 100}vw`;
-            coin.style.animationDelay = `${Math.random() * 0.5}s`;
+            coin.style.animationDelay = `${Math.random() * 0.8}s`;
             animationContainer.appendChild(coin);
             setTimeout(() => coin.remove(), 2500);
         }
