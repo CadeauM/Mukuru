@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earn Kurus - Mukuru Loyalty</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="animation-container"></div>
+
+    <div class="page-wrapper">
+        <header class="header">
+            <div class="header__logo">
+                <a href="index.html"><img src="assets/images/mukuru-logo.png" alt="Mukuru Logo"></a>
+            </div>
+            <div class="header__nav">
+                <p class="header__greeting">Hi, Lerato 👋</p>
+                <div class="header__avatar">LE</div>
+            </div>
+        </header>
+
+        <main class="earn-page">
+            <h1 class="page-title">Send Money & Earn Kurus</h1>
+            <p class="page-subtitle">Complete the steps below to see how you earn.</p>
+
+           
+            <h2 class="step-title">Step 1: Choose a Destination</h2>
+            <div class="flag-grid" id="flag-grid">
+            </div>
+
+            <!-- The plane for the 2D animation -->
+            <img src="assets/images/plane.svg" alt="Plane" id="plane" class="plane">
+
+           
+            <div class="card card--full send-money-card">
+                <h2 class="step-title">Step 2: Add Details</h2>
+                <form class="send-money-form">
+                    <div class="form-group">
+                        <label for="amount">Amount to Send (R)</label>
+                        <input type="number" id="amount" placeholder="e.g., 1500">
+                    </div>
+                    <div class="form-group">
+                        <label for="recipient">Recipient's Number</label>
+                        <input type="text" id="recipient" placeholder="e.g., 082 123 4567">
+                    </div>
+                </form>
+            </div>
+
+            <button class="cta-button" id="send-money-btn" disabled>Send & Earn Kurus</button>
+        </main>
+    </div>
+
+ <nav class="footer-nav">
+        <a href="index.html" class="footer-nav__link">
+            <img src="assets/icons/nav-dashboard.svg" alt="Dashboard">
+            <span>Dashboard</span>
+        </a>
+        <a href="earn.html" class="footer-nav__link footer-nav__link--active">
+            <img src="assets/icons/nav-earn.svg" alt="Earn Points">
+            <span>Earn</span>
+        </a>
+        <a href="#" class="footer-nav__link">
+            <img src="assets/icons/nav-redeem.svg" alt="Redeem">
+            <span>Redeem</span>
+        </a>
+        <a href="#" class="footer-nav__link">
+            <img src="assets/icons/nav-profile.svg" alt="Profile">
+            <span>Profile</span>
+        </a>
+    </nav>
+    <script src="js/earn.js"></script>
+</body>
+</html>

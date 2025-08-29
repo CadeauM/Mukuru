@@ -278,3 +278,140 @@ li.current-user {
     .card:nth-child(5) { grid-area: activity; }
     .card:nth-child(6) { grid-area: badges; }
 }
+
+.earn-page {
+    position: relative;
+}
+.page-title, .step-title {
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+.page-subtitle {
+    text-align: center;
+    color: var(--light-grey-text);
+    margin-bottom: 2rem;
+}
+.step-title {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.flag-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+.flag-item {
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+.flag-item:hover { transform: scale(1.05); }
+.flag-item__image {
+    width: 100px;
+    height: 100px;
+    border-radius: 8px; /* Squares */
+    object-fit: cover;
+    border: 3px solid transparent;
+    transition: border-color 0.3s ease;
+}
+.flag-item__name {
+    margin-top: 0.75rem;
+    font-weight: 500;
+    color: var(--light-grey-text);
+}
+.flag-item.active .flag-item__image { border-color: var(--orange); }
+.flag-item.active .flag-item__name { color: var(--white); }
+
+.send-money-card {
+    margin-top: 2rem;
+    padding-top: 2rem;
+}
+.send-money-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 400px;
+    margin: 0 auto;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+.form-group label {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--light-grey-text);
+}
+.form-group input {
+    background-color: var(--charcoal-border);
+    border: 1px solid var(--charcoal-border);
+    color: var(--white);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+.form-group input:focus {
+    outline: none;
+    border-color: var(--orange);
+}
+
+/* Simple 2D Plane Animation */
+.plane {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+    transition: transform 1.5s cubic-bezier(0.42, 0, 0.58, 1); 
+}
+
+.cta-button {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background-color: var(--orange);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+.cta-button:hover { background-color: #e65100; }
+.cta-button:disabled {
+    background-color: var(--charcoal-border);
+    cursor: not-allowed;
+}
+
+/* Reusable Animation Container Styles */
+#animation-container {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 9999;
+}
+.toast {
+    position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
+    background-color: var(--charcoal-border); padding: 1rem 2rem; border-radius: 25px;
+    color: var(--white); font-weight: 600; font-size: 1.2rem;
+    opacity: 0; animation: fade-in-out 3s ease-in-out forwards;
+}
+@keyframes fade-in-out {
+    0%, 100% { opacity: 0; transform: translate(-50%, -20px); }
+    15%, 85% { opacity: 1; transform: translate(-50%, 0); }
+}
+.coin {
+    position: absolute; width: 30px; height: 30px;
+    background-image: url('../images/mukuru-coin.png'); background-size: cover;
+    border-radius: 50%; animation: bounce-across 2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes bounce-across {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    50% { transform: translateY(-100px) scale(1.2); }
+    100% { transform: translateY(50vh) scale(0.5); opacity: 0; }
+}

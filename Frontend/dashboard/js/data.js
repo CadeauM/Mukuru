@@ -1,9 +1,7 @@
-// js/data.js
-
 const userData = {
   name: "Lerato",
-  balance: 2450.00, // Changed from 2450 to match leaderboard
-  kurus: 4100, // Changed from 4000 to match leaderboard and be in Silver tier
+  balance: 2450.00, 
+  kurus: 4100, 
   avatarInitial: "LE",
 };
 
@@ -11,7 +9,7 @@ const leaderboardData = [
   { rank: 1, name: "Tariro M.", kurus: 12500 },
   { rank: 2, name: "Sizwe N.", kurus: 11200 },
   { rank: 3, name: "Amina K.", kurus: 9800 },
-  { rank: 4, name: "Lerato M.", kurus: 4100, isCurrentUser: true }, // Updated Kurus to match user
+  { rank: 4, name: "Lerato M.", kurus: 4100, isCurrentUser: true }, 
   { rank: 5, name: "David P.", kurus: 3200 },
 ];
 

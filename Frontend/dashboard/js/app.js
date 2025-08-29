@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
         renderTier(userData.kurus);
         renderLeaderboard(leaderboardData);
         renderActivity(transactionsData);
-        renderBadges(badgesData); // ADD THIS LINE TO CALL THE NEW FUNCTION
+        renderBadges(badgesData);
     };
 
     initializeDashboard();
