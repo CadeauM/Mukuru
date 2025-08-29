@@ -186,30 +186,6 @@ npm start
 | **Thabitha Maphalala** | Frontend Lead | React components, UI/UX |
 | **Gloria Ndlovu** |Backend Lead | Flask API, SQLite, auth |
 
-> 💡 All members contributed to coding, design, and demo.
-
----
-
-## 📹 Demo Script Snippet
-
-> **Presenter**: "Watch what happens when Nomsa sends R500 to Zimbabwe..."
->
-> *(Clicks SEND)*  
-> ✈️ Plane animation plays across African map  
-> 🎉 "+5 Kurus!" with confetti and coin bounce  
-> 💬 Tsala pops up: "Great send, Nomsa! Only 250 Kurus to Gold!"  
->
-> **Presenter**: "Now she redeems a Spar voucher… and refers her cousin using her code: **NOM7X-KURU** — that’s +10 more Kurus!"
-
----
-
-## 🏆 Why Judges Will Love This
-
-- ✅ **Meets all core requirements** with flair
-- ✅ **Creative UX**: Animations, Tsala, gamified journey
-- ✅ **Technical separation**: Clean Flask API + React frontend
-- ✅ **Bonus features done right**: Not just checkboxes — they’re *fun*
-- ✅ **Mukuru-aligned**: African-centered, brand-consistent, empowering
 
 ---
 
