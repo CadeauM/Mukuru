@@ -181,7 +181,7 @@ npm start
 | **Lerato Mosia** | Fullstack | Rewards marketplace, cart logic,coordination, testing |
 | **Cadeau Mundoringisa** | Frontend Lead | React components, UI/UX |
 | **Sheila Kruger** | Chatbot Lead | KuruTsala logic & integration |
-| **Makhutso Poto** |Project Lead | Presentation, Currency converter, integration, UI design ,Feature board|
+| **Makhutso Poto** |Project Lead | Presentation, Currency converter, UI design ,Feature board|
 | **Odelia Ntotela** |  UX Designer | Gamification, animations, branding |
 | **Thabitha Maphalala** | Frontend Lead | React components, UI/UX |
 | **Gloria Ndlovu** |Backend Lead | Flask API, SQLite, auth |
