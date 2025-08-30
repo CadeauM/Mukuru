@@ -6,6 +6,8 @@ import os
 app = Flask(__name__)
 CORS(app)  # Allow React frontend to access API
 
+DB_PATH = os.path.join(os.path.dirname(__file__), '../database/mukuru.db')
+
 
 # Helper: Query DB
 def query_db(query, args=(), one=False):
@@ -82,15 +84,102 @@ def send():
         'total_kurus': new_kurus
     })
 
-# 🔹 3. GET Leaderboard
-@app.route('/api/leaderboard')
-def leaderboard():
-    rows = query_db("""
+# 🔹 2. POST Send Money → Earn Kurus (alternative endpoint)
+@app.route('/api/earn', methods=['POST'])
+def earn_kurus():
+    data = request.json
+    username = data.get('username')
+    amount = data.get('amount', 100)  # Default to 100 if not provided
+    if not username or amount is None:
+        return jsonify({'status': 'error', 'message': 'Valid username and amount are required'}), 400
+    user = query_db("SELECT id, kurus_balance FROM users WHERE username = ?", [username], one=True)
+    if not user:
+        return jsonify({'error': 'User not found'}), 404
+
+    kurus_earned = int(amount // 100)
+    new_kurus = user['kurus_balance'] + kurus_earned
+
+    query_db("UPDATE users SET kurus_balance = ? WHERE username = ?", [new_kurus, username])
+    query_db("""
+        INSERT INTO transactions (user_id, type, amount_kurus, description)
+        VALUES (?, 'earned', ?, ?)
+    """, [user['id'], kurus_earned, f'Sent R{amount}'])
+    return jsonify({
+        'status': 'success',
+        'kurus_earned': kurus_earned,
+        'total_kurus': new_kurus
+    })
+
+# 🔹 3. POST Send Kurus to Another User (for profile.js)
+@app.route('/api/send_kurus', methods=['POST'])
+def send_kurus():
+    data = request.json
+    sender = data.get('sender')
+    recipient = data.get('recipient')
+    amount = int(data.get('amount', 0))
+    if not sender or not recipient or amount <= 0:
+        return jsonify({'error': 'Invalid data'}), 400
+
+    sender_user = query_db("SELECT id, kurus_balance FROM users WHERE username = ?", [sender], one=True)
+    recipient_user = query_db("SELECT id, kurus_balance FROM users WHERE username = ?", [recipient], one=True)
+    if not sender_user or not recipient_user:
+        return jsonify({'error': 'User not found'}), 404
+    if sender_user['kurus_balance'] < amount:
+        return jsonify({'error': 'Insufficient Kurus'}), 400
+
+    # Deduct from sender, add to recipient
+    query_db("UPDATE users SET kurus_balance = kurus_balance - ? WHERE username = ?", [amount, sender])
+    query_db("UPDATE users SET kurus_balance = kurus_balance + ? WHERE username = ?", [amount, recipient])
+    query_db("""
+        INSERT INTO transactions (user_id, type, amount_kurus, description)
+        VALUES (?, 'sent', ?, ?)
+    """, [sender_user['id'], -amount, f'Sent {amount} Kurus to {recipient}'])
+    query_db("""
+        INSERT INTO transactions (user_id, type, amount_kurus, description)
+        VALUES (?, 'received', ?, ?)
+    """, [recipient_user['id'], amount, f'Received {amount} Kurus from {sender}'])
+
+    return jsonify({'success': True})
+
+# 🔹 4. GET Dashboard Data (user, leaderboard, transactions, badges)
+@app.route('/api/dashboard')
+def dashboard():
+    username = request.args.get('username')
+    user = query_db("SELECT username, kurus_balance, tier FROM users WHERE username = ?", [username], one=True)
+    leaderboard = query_db("""
         SELECT username, kurus_balance, tier
         FROM users
         ORDER BY kurus_balance DESC
         LIMIT 10
     """)
+    transactions = query_db("""
+        SELECT type, amount_kurus, description, timestamp
+        FROM transactions
+        WHERE user_id = (SELECT id FROM users WHERE username = ?)
+        ORDER BY timestamp DESC LIMIT 10
+    """, [username])
+    badges = query_db("""
+        SELECT badge_name, achieved_on
+        FROM badges
+        WHERE user_id = (SELECT id FROM users WHERE username = ?)
+    """, [username])
+    return jsonify({
+        'user': dict(user) if user else {},
+        'leaderboard': [dict(row) for row in leaderboard],
+        'transactions': [dict(row) for row in transactions],
+        'badges': [dict(row) for row in badges]
+    })
+
+# 🔹 5. GET Transactions for a User
+@app.route('/api/transactions/<username>')
+def get_transactions(username):
+    rows = query_db("""
+        SELECT type, amount_kurus, description, timestamp
+        FROM transactions
+        WHERE user_id = (SELECT id FROM users WHERE username = ?)
+        ORDER BY timestamp DESC
+        LIMIT 50
+    """, [username])
     return jsonify([dict(row) for row in rows])
 
 # 🔹 4. GET Rewards

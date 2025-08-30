@@ -129,5 +129,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     sendMoneyBtn.addEventListener('click', () => {
         flyPlane(currentDestinationElement);
+
+        // Get selected country
+        const countryId = currentDestinationElement.getAttribute('data-country-id');
+        const country = destinations.find(d => d.id === countryId);
+
+        // POST to backend to record earning Kurus
+        fetch('http://localhost:5000/api/earn', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: 'lerato', country: country.name }) // Replace with dynamic username
+        })
+        .then(res => res.json())
+        .then(result => {
+            // Optionally update UI with new balance, etc.
+        });
     });
 });

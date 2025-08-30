@@ -115,12 +115,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     //Initialize Dashboard
     const initializeDashboard = () => {
-        renderHeader(userData);
-        renderBalances(userData);
-        renderTier(userData.kurus);
-        renderLeaderboard(leaderboardData);
-        renderActivity(transactionsData);
-        renderBadges(badgesData);
+        // Fetch user and dashboard data from backend
+        fetch('http://localhost:5000/api/dashboard?username=lerato') // Replace with dynamic username if needed
+          .then(res => res.json())
+          .then(data => {
+            // data: { user, leaderboard, transactions, badges }
+            renderHeader(data.user);
+            renderBalances(data.user);
+            renderTier(data.user.kurus);
+            renderLeaderboard(data.leaderboard);
+            renderActivity(data.transactions);
+            renderBadges(data.badges);
+          })
+          .catch(() => {
+            // fallback or error handling
+            renderHeader({ name: "User", avatarInitial: "U" });
+            renderBalances({ balance: 0, kurus: 0 });
+            renderTier(0);
+            renderLeaderboard([]);
+            renderActivity([]);
+            renderBadges([]);
+          });
     };
 
     initializeDashboard();

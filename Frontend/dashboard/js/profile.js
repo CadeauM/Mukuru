@@ -16,7 +16,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const cancelSendBtn = document.getElementById('cancel-send-btn');
     const animationContainer = document.getElementById('animation-container');
 
-    let currentUserKurus = userData.kurus;
+    let currentUserKurus = 0;
+    let userData = {};
+
+    // Fetch user profile from backend
+    fetch('http://localhost:5000/api/user/lerato') // Replace with dynamic username
+      .then(res => res.json())
+      .then(user => {
+        userData = user;
+        currentUserKurus = user.kurus_balance;
+        renderProfileInfo();
+      });
 
     // --- Core Functions ---
     const renderProfileInfo = () => {
@@ -49,18 +59,30 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const handleSendKurus = () => {
         const amount = parseInt(amountInput.value);
-        
-        // Final check before sending
+        const recipient = recipientInput.value.trim();
+
         if (amount > 0 && amount <= currentUserKurus) {
-            currentUserKurus -= amount;
-            hideModal();
-            triggerSuccessToast();
-            renderProfileInfo(); // Re-render to update the balance
-            
-            // Reset form
-            recipientInput.value = '';
-            amountInput.value = '';
-            validateForm();
+            // POST to backend to send Kurus
+            fetch('http://localhost:5000/api/send_kurus', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ sender: userData.username, recipient, amount })
+            })
+            .then(res => res.json())
+            .then(result => {
+                if (result.success) {
+                    currentUserKurus -= amount;
+                    hideModal();
+                    triggerSuccessToast();
+                    renderProfileInfo();
+                    recipientInput.value = '';
+                    amountInput.value = '';
+                    validateForm();
+                } else {
+                    alert(result.error || "Something went wrong. Please check your balance and try again.");
+                    hideModal();
+                }
+            });
         } else {
             alert("Something went wrong. Please check your balance and try again.");
             hideModal();

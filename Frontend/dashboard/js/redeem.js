@@ -8,9 +8,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const cancelBtn = document.getElementById('cancel-btn');
     const animationContainer = document.getElementById('animation-container');
 
-    let currentUserKurus = userData.kurus;
+    let currentUserKurus = 0;
     let selectedReward = null;
+    let rewardsData = [];
 
+    // Fetch user balance and rewards from backend
+    fetch('http://localhost:5000/api/user/lerato') // Replace with dynamic username
+      .then(res => res.json())
+      .then(user => {
+        currentUserKurus = user.kurus_balance;
+        renderKurusBalance();
+      });
+
+    fetch('http://localhost:5000/api/rewards')
+      .then(res => res.json())
+      .then(rewards => {
+        rewardsData = rewards;
+        renderRewards();
+      });
 
     const renderKurusBalance = () => {
         userKurusBalanceEl.textContent = currentUserKurus.toLocaleString();
@@ -51,12 +66,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const handleRedemption = () => {
         if (!selectedReward) return;
 
-        currentUserKurus -= selectedReward.kurusCost;
-        
-        hideModal();
-        triggerSuccessAnimation();
-        renderKurusBalance();
-        renderRewards();
+        // POST to backend to redeem reward
+        fetch('http://localhost:5000/api/redeem', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: 'lerato', reward_id: selectedReward.id }) // Replace with dynamic username
+        })
+        .then(res => res.json())
+        .then(result => {
+            if (result.success) {
+                currentUserKurus -= selectedReward.kurusCost;
+                hideModal();
+                triggerSuccessAnimation();
+                renderKurusBalance();
+                renderRewards();
+            } else {
+                alert(result.error || 'Redemption failed');
+            }
+        });
     };
 
     const triggerSuccessAnimation = () => {
