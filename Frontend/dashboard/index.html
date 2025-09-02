@@ -83,9 +83,25 @@
     </div>
     
     <!-- KuruTsala Chatbot Icon -->
-     <div class="kurutsala-chatbot" id="kurutsala-chatbot">
+     <div class="kurutsala-container">
+    <div class="kurutsala-chat-window hidden" id="kurutsala-chat-window">
+        <div class="chat-header">
+            <span>KuruTsala</span>
+            <button class="chat-close-btn" id="chat-close-btn">&times;</button>
+        </div>
+        <div class="chat-body" id="chat-body">
+        </div>
+        <div class="chat-input-area">
+            <button class="chat-option-btn" data-response-key="help">How do I earn points?</button>
+            <button class="chat-option-btn" data-response-key="balance">What's my balance?</button>
+        </div>
+    </div>
+
+    <!-- The Bouncing Icon -->
+    <div class="kurutsala-chatbot" id="kurutsala-chatbot">
         <img src="assets/icons/chatbot.svg" alt="Chat with KuruTsala">
     </div>
+</div>
 
     <!-- Bottom Navigation Bar -->
     <nav class="footer-nav">
@@ -110,5 +126,6 @@
 
     <script src="js/data.js"></script>
     <script src="js/app.js"></script>
+    <script src="js/chatbot.js"></script
 </body>
 </html>

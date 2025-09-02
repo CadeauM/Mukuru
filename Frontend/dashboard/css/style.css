@@ -224,11 +224,15 @@ li.current-user {
 .footer-nav__link--active { color: var(--orange); }
 
 /* KuruTsala Chatbot */
-.kurutsala-chatbot {
+.kurutsala-container {
     position: fixed;
-    bottom: 90px;
+    bottom: 20px;
     right: 20px;
-    z-index: 999;
+    z-index: 1200;
+}
+
+/* The Bouncing Icon */
+.kurutsala-chatbot {
     width: 60px;
     height: 60px;
     background-color: var(--orange);
@@ -240,6 +244,8 @@ li.current-user {
     cursor: pointer;
     transition: var(--transition);
     animation: bounce 2s ease-in-out infinite;
+    position: relative;
+    z-index: 1001;
 }
 .kurutsala-chatbot:hover {
     transform: scale(1.1);
@@ -248,6 +254,101 @@ li.current-user {
 .kurutsala-chatbot img {
     width: 32px;
     height: 32px;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* The Chat Window */
+.kurutsala-chat-window {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 300px;
+    height: 400px;
+    background-color: var(--charcoal-background);
+    border: 1px solid var(--charcoal-border);
+    border-radius: var(--border-radius);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform-origin: bottom right;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+    transform: scale(0);
+}
+.kurutsala-chat-window:not(.hidden) {
+    opacity: 1;
+    transform: scale(1);
+}
+.chat-header {
+    background-color: var(--charcoal-border);
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.chat-close-btn {
+    background: none;
+    border: none;
+    color: var(--white);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+.chat-body {
+    flex-grow: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.chat-message {
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    max-width: 80%;
+    line-height: 1.4;
+}
+.chat-message.user {
+    background-color: var(--orange);
+    color: var(--white);
+    align-self: flex-end;
+    border-bottom-right-radius: 0;
+}
+.chat-message.bot {
+    background-color: var(--charcoal-border);
+    color: var(--white);
+    align-self: flex-start;
+    border-bottom-left-radius: 0;
+}
+.chat-input-area {
+    padding: 1rem;
+    border-top: 1px solid var(--charcoal-border);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.chat-option-btn {
+    background-color: var(--charcoal-border);
+    color: var(--white);
+    border: 1px solid var(--charcoal-border);
+    padding: 0.75rem;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.2s;
+}
+.chat-option-btn:hover {
+    background-color: #3e4c5f;
+}
+.hidden {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0);
 }
 @keyframes bounce {
     0%, 100% { transform: translateY(0); }
